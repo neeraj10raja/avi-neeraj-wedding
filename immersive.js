@@ -20,22 +20,47 @@
   const gate = one('#envelopeStage');
   const envelope = one('.envelope3d');
   const seal = one('#openEnvelope');
+  const letter = one('.env-letter');
+  const portal = one('.env-card-portal');
   if (seal && gate && envelope) {
+    const beginPortalZoom = () => {
+      if (!letter || !portal) {
+        gate.classList.add('zooming');
+        return;
+      }
+      const rect = letter.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const farthestX = Math.max(centerX, innerWidth - centerX);
+      const farthestY = Math.max(centerY, innerHeight - centerY);
+      const coverScale = Math.min(7.5, Math.max(3.1, Math.max(
+        farthestX * 2 / rect.width,
+        farthestY * 2 / rect.height
+      ) * 1.1));
+      portal.style.setProperty('--portal-left', rect.left + 'px');
+      portal.style.setProperty('--portal-top', rect.top + 'px');
+      portal.style.setProperty('--portal-width', rect.width + 'px');
+      portal.style.setProperty('--portal-height', rect.height + 'px');
+      portal.style.setProperty('--portal-scale', coverScale.toFixed(3));
+      portal.classList.add('portal-ready');
+      requestAnimationFrame(() => requestAnimationFrame(() => gate.classList.add('zooming')));
+    };
     seal.onclick = () => {
       seal.disabled = true;
       navigator.vibrate?.([24, 38, 14]);
       document.body.classList.add('invitation-revealing');
       gate.classList.add('opening');
       envelope.classList.add('open');
-      setTimeout(() => gate.classList.add('finishing'), reduceMotion ? 80 : 1900);
+      setTimeout(beginPortalZoom, reduceMotion ? 40 : 1380);
+      setTimeout(() => gate.classList.add('portal-dissolve'), reduceMotion ? 60 : 2210);
+      setTimeout(() => gate.classList.add('finishing'), reduceMotion ? 80 : 3020);
       setTimeout(() => {
         gate.classList.add('gone');
         document.body.style.overflow = 'auto';
         document.body.classList.add('invitation-open');
         document.body.classList.remove('invitation-revealing');
         one('#welcome')?.scrollIntoView({block: 'start'});
-        window.toast?.('Invitation opened');
-      }, reduceMotion ? 140 : 2840);
+      }, reduceMotion ? 140 : 3220);
     };
   }
 
