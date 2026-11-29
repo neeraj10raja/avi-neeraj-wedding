@@ -18,10 +18,14 @@
   if (seal && gate && invitationCard) {
     seal.onclick = () => {
       seal.disabled = true;
-      gate.classList.add('card-revealed');
-      if (instruction) instruction.textContent = 'Opening invitation';
-      setTimeout(() => gate.classList.add('leaving'), reduceMotion ? 20 : 1850);
-      setTimeout(enterInvitation, reduceMotion ? 80 : 2700);
+      gate.classList.add('flap-opening');
+      if (instruction) instruction.textContent = 'Opening envelope';
+      setTimeout(() => {
+        gate.classList.add('card-revealed');
+        if (instruction) instruction.textContent = 'Opening invitation';
+      }, reduceMotion ? 20 : 900);
+      setTimeout(() => gate.classList.add('leaving'), reduceMotion ? 40 : 2600);
+      setTimeout(enterInvitation, reduceMotion ? 90 : 3450);
     };
   }
 
