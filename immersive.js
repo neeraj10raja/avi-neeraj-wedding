@@ -4,37 +4,15 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.body.classList.add('env-js');
 
-  const petals = one('.env-petals');
-  if (petals && !reduceMotion) {
-    const positions = [6, 15, 24, 37, 48, 59, 68, 77, 87, 95, 31, 73];
-    positions.forEach((left, index) => {
-      const petal = document.createElement('i');
-      petal.style.setProperty('--left', left + '%');
-      petal.style.setProperty('--fall', (7 + (index % 5) * 1.15) + 's');
-      petal.style.setProperty('--delay', (-index * .73) + 's');
-      petal.style.transform = 'scale(' + (.65 + (index % 4) * .16) + ')';
-      petals.append(petal);
-    });
-  }
-
   const gate = one('#envelopeStage');
-  const envelope = one('.envelope3d');
   const seal = one('#openEnvelope');
-  if (seal && gate && envelope) {
+  if (seal && gate) {
     seal.onclick = () => {
       seal.disabled = true;
-      navigator.vibrate?.([24, 38, 14]);
-      document.body.classList.add('invitation-revealing');
-      gate.classList.add('opening');
-      envelope.classList.add('open');
-      setTimeout(() => gate.classList.add('finishing'), reduceMotion ? 80 : 1620);
-      setTimeout(() => {
-        gate.classList.add('gone');
-        document.body.style.overflow = 'auto';
-        document.body.classList.add('invitation-open');
-        document.body.classList.remove('invitation-revealing');
-        one('#welcome')?.scrollIntoView({block: 'start'});
-      }, reduceMotion ? 140 : 2550);
+      gate.classList.add('gone');
+      document.body.style.overflow = 'auto';
+      document.body.classList.add('invitation-open');
+      one('#welcome')?.scrollIntoView({block: 'start'});
     };
   }
 
