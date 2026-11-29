@@ -23,11 +23,11 @@
   if (seal && gate && envelope) {
     seal.onclick = () => {
       seal.disabled = true;
-      navigator.vibrate?.(35);
+      navigator.vibrate?.([24, 38, 14]);
       document.body.classList.add('invitation-revealing');
       gate.classList.add('opening');
       envelope.classList.add('open');
-      setTimeout(() => gate.classList.add('finishing'), reduceMotion ? 80 : 1280);
+      setTimeout(() => gate.classList.add('finishing'), reduceMotion ? 80 : 1900);
       setTimeout(() => {
         gate.classList.add('gone');
         document.body.style.overflow = 'auto';
@@ -35,7 +35,7 @@
         document.body.classList.remove('invitation-revealing');
         one('#welcome')?.scrollIntoView({block: 'start'});
         window.toast?.('Invitation opened');
-      }, reduceMotion ? 140 : 2240);
+      }, reduceMotion ? 140 : 2840);
     };
   }
 

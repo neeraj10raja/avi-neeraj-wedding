@@ -24,28 +24,34 @@
   <link rel="preload" href="assets/fonts/parisienne-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="variants.css?v=8">
-  <link rel="stylesheet" href="immersive.css?v=37">
+  <link rel="stylesheet" href="immersive.css?v=38">
 </head>
 <body class="env-body" style="overflow:hidden">
   <section class="env-stage" id="envelopeStage" aria-label="Open Avi and Neeraj's invitation">
     <div class="env-transition-art" aria-hidden="true"></div>
     <div class="env-transition-shade" aria-hidden="true"></div>
+    <div class="env-stage-glow" aria-hidden="true"></div>
     <div class="env-petals" aria-hidden="true"></div>
     <div class="env-wrap">
-      <p class="env-pretitle">A private invitation</p>
+      <p class="env-pretitle"><span>✦</span>A private invitation<span>✦</span></p>
       <div class="envelope3d">
+        <div class="env-envelope-glow" aria-hidden="true"></div>
         <div class="env-back"></div>
         <div class="env-letter">
-          <div>
+          <div class="env-letter-border" aria-hidden="true"></div>
+          <div class="env-letter-card">
+            <span class="env-letter-kicker">Together, always</span>
             <span class="brand-monogram brand-monogram-letter" role="img" aria-label="A and N monogram"></span>
             <small>27 · 28 · 2026</small>
+            <em>Mumbai</em>
           </div>
         </div>
         <div class="env-front"></div>
-        <div class="env-flap"></div>
-        <button class="wax" id="openEnvelope" aria-label="Tap the wax seal to open the invitation"><span>A</span><i>N</i></button>
+        <div class="env-flap"><span class="env-flap-liner" aria-hidden="true"></span></div>
+        <div class="env-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="wax" id="openEnvelope" aria-label="Tap the wax seal to open the invitation"><span>A</span><i>N</i><b aria-hidden="true">✦</b></button>
       </div>
-      <p class="env-instruction"><span></span> Tap the seal to open <span></span></p>
+      <p class="env-instruction"><span></span><em>Tap the seal to open</em><span></span></p>
     </div>
   </section>
 
@@ -204,6 +210,6 @@
     <a href="#rsvp">RSVP</a>
   </div>
   <script src="variants.js?v=9"></script>
-  <script src="immersive.js?v=11"></script>
+  <script src="immersive.js?v=12"></script>
 </body>
 </html>
