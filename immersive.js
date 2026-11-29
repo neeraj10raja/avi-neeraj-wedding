@@ -57,7 +57,7 @@
     filter.frequency.setValueAtTime(1650, when);
     filter.Q.setValueAtTime(.7, when);
     envelope.gain.setValueAtTime(.0001, when);
-    envelope.gain.exponentialRampToValueAtTime(.075, when + .42);
+    envelope.gain.exponentialRampToValueAtTime(.1, when + .42);
     envelope.gain.exponentialRampToValueAtTime(.0001, when + duration);
     oscillator.connect(filter);
     harmonic.connect(harmonicGain);
@@ -78,7 +78,7 @@
     chime.frequency.setValueAtTime(frequency, when);
     chime.frequency.exponentialRampToValueAtTime(frequency * .996, when + 3.2);
     envelope.gain.setValueAtTime(.0001, when);
-    envelope.gain.exponentialRampToValueAtTime(.024, when + .04);
+    envelope.gain.exponentialRampToValueAtTime(.032, when + .04);
     envelope.gain.exponentialRampToValueAtTime(.0001, when + 3.2);
     chime.connect(envelope);
     envelope.connect(musicBus);
@@ -105,20 +105,27 @@
     musicBus = musicContext.createGain();
     const reverb = musicContext.createConvolver();
     const reverbLevel = musicContext.createGain();
+    const compressor = musicContext.createDynamicsCompressor();
     const droneFilter = musicContext.createBiquadFilter();
     const droneGain = musicContext.createGain();
     reverb.buffer = makeReverb(musicContext);
-    reverbLevel.gain.value = .12;
-    musicBus.gain.value = .82;
+    reverbLevel.gain.value = .16;
+    musicBus.gain.value = .9;
     musicMaster.gain.value = .0001;
+    compressor.threshold.value = -22;
+    compressor.knee.value = 24;
+    compressor.ratio.value = 4;
+    compressor.attack.value = .006;
+    compressor.release.value = .28;
     musicBus.connect(musicMaster);
     musicBus.connect(reverb);
     reverb.connect(reverbLevel);
     reverbLevel.connect(musicMaster);
-    musicMaster.connect(musicContext.destination);
+    musicMaster.connect(compressor);
+    compressor.connect(musicContext.destination);
     droneFilter.type = 'lowpass';
     droneFilter.frequency.value = 720;
-    droneGain.gain.value = .022;
+    droneGain.gain.value = .033;
     [146.83, 220].forEach((frequency, index) => {
       const drone = musicContext.createOscillator();
       drone.type = index ? 'sine' : 'triangle';
@@ -151,7 +158,7 @@
     musicNextNote = Math.max(musicNextNote, musicContext.currentTime + .12);
     musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
     musicMaster.gain.setValueAtTime(Math.max(musicMaster.gain.value, .0001), musicContext.currentTime);
-    musicMaster.gain.linearRampToValueAtTime(.12, musicContext.currentTime + 2.8);
+    musicMaster.gain.linearRampToValueAtTime(.24, musicContext.currentTime + 2.2);
     fillMusicQueue();
     updateMusicUI(true);
   };
