@@ -24,13 +24,20 @@
   <link rel="preload" href="assets/fonts/parisienne-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="variants.css?v=8">
-  <link rel="stylesheet" href="immersive.css?v=42">
+  <link rel="stylesheet" href="immersive.css?v=46">
 </head>
 <body class="env-body" style="overflow:hidden">
   <section class="env-stage" id="envelopeStage" aria-label="Open Avi and Neeraj's invitation">
     <div class="env-wrap">
       <p class="env-pretitle">A private invitation</p>
       <div class="env-simple-envelope">
+        <button class="env-reveal-card" id="openInviteCard" type="button" aria-label="Open Avi and Neeraj's full invitation" disabled>
+          <span class="env-card-kicker">Together, always</span>
+          <span class="brand-monogram env-card-monogram" aria-hidden="true"></span>
+          <strong>Avi &amp; Neeraj</strong>
+          <small>27 · 28 December 2026 · Mumbai</small>
+          <em>Tap to enter</em>
+        </button>
         <div class="env-simple-flap" aria-hidden="true"></div>
         <div class="env-envelope-copy">
           <strong>Avi &amp; Neeraj</strong>
@@ -197,6 +204,6 @@
     <a href="#rsvp">RSVP</a>
   </div>
   <script src="variants.js?v=9"></script>
-  <script src="immersive.js?v=17"></script>
+  <script src="immersive.js?v=18"></script>
 </body>
 </html>

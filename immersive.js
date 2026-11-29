@@ -6,14 +6,23 @@
 
   const gate = one('#envelopeStage');
   const seal = one('#openEnvelope');
-  if (seal && gate) {
+  const invitationCard = one('#openInviteCard');
+  const instruction = one('.env-instruction');
+  const enterInvitation = () => {
+    if (!gate) return;
+    gate.classList.add('gone');
+    document.body.style.overflow = 'auto';
+    document.body.classList.add('invitation-open');
+    one('#welcome')?.scrollIntoView({block: 'start'});
+  };
+  if (seal && gate && invitationCard) {
     seal.onclick = () => {
       seal.disabled = true;
-      gate.classList.add('gone');
-      document.body.style.overflow = 'auto';
-      document.body.classList.add('invitation-open');
-      one('#welcome')?.scrollIntoView({block: 'start'});
+      invitationCard.disabled = false;
+      gate.classList.add('card-revealed');
+      if (instruction) instruction.textContent = 'Tap the card to enter';
     };
+    invitationCard.onclick = enterInvitation;
   }
 
   const revealObserver = new IntersectionObserver((entries) => {
