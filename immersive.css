@@ -100,7 +100,7 @@ body.env-body{margin:0;background:#f8ede2;color:#351b22;overflow-x:hidden;font-f
 @keyframes petalFall{0%{transform:translate3d(0,-10vh,0) rotate(0)}50%{transform:translate3d(35px,52vh,0) rotate(260deg)}100%{transform:translate3d(-20px,112vh,0) rotate(540deg)}}
 
 /* Simple static opening cover */
-.env-stage{background-color:#2f0715;transition:opacity .4s ease}
+.env-stage{background-color:#2f0715;transition:opacity .8s cubic-bezier(.4,0,.2,1)}
 .env-stage:before{inset:0;background-position:61% center;filter:saturate(.82) brightness(.48);transform:none;animation:none;transition:none}
 .env-stage:after{background:linear-gradient(180deg,#24030d61,#2b06118f),radial-gradient(circle at 50% 45%,transparent 0 18%,#190208b8 100%);transition:none}
 .env-stage.gone{display:none}
@@ -121,14 +121,14 @@ body.env-body{margin:0;background:#f8ede2;color:#351b22;overflow-x:hidden;font-f
 .wax:hover,.wax:focus-visible{transform:translate(-50%,-32%);outline:2px solid #f8dfaa;outline-offset:6px}
 .env-instruction{display:block;margin:2rem 0 0!important;color:#f5dfb7;font:500 .61rem/1.4 var(--sans)!important;letter-spacing:.22em!important;transition:none}
 .env-simple-envelope:before{z-index:5}.env-simple-envelope:after{z-index:3}.env-simple-flap{z-index:4}.env-envelope-copy{z-index:6}.env-simple-envelope .wax{z-index:7}
-.env-reveal-card{position:absolute;z-index:2;left:7%;right:7%;top:7%;height:84%;display:grid;align-content:center;justify-items:center;padding:.7rem 1rem;border:1px solid #c9984b;border-radius:3px;appearance:none;background:radial-gradient(circle at 50% 20%,#fffdf7,#faeed7 62%,#e8ca94);box-shadow:0 6px 16px #3b0b1924;color:#741631;text-align:center;opacity:0;transform:translateY(14%);transition:transform .44s cubic-bezier(.2,.75,.2,1),box-shadow .44s ease,opacity .12s ease;pointer-events:none;cursor:pointer}
+.env-reveal-card{position:absolute;z-index:2;left:7%;right:7%;top:7%;height:84%;display:grid;align-content:center;justify-items:center;padding:.7rem 1rem;border:1px solid #c9984b;border-radius:3px;appearance:none;background:radial-gradient(circle at 50% 20%,#fffdf7,#faeed7 62%,#e8ca94);box-shadow:0 6px 16px #3b0b1924;color:#741631;text-align:center;opacity:0;transform:translateY(14%);transition:transform 1.6s cubic-bezier(.45,0,.55,1),box-shadow 1.6s ease,opacity .45s ease;will-change:transform,opacity;pointer-events:none;cursor:pointer}
 .env-reveal-card:before{content:"";position:absolute;inset:7px;border:1px solid #c79a4b73;pointer-events:none}
 .env-card-kicker{font:600 .46rem/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#916629}
 .env-card-monogram{width:46%;margin:-.35rem auto -.5rem}
 .env-reveal-card strong{font:500 1.08rem/1 var(--serif)}
 .env-reveal-card small{margin-top:.3rem;font:600 .45rem/1.35 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#8a5f30}
 .env-reveal-card em{margin-top:.48rem;font:600 .43rem/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:#741631}
-.env-stage.card-revealed .env-reveal-card{opacity:1;transform:translateY(-96%);box-shadow:0 22px 45px #1801087d;pointer-events:none}
+.env-stage.card-revealed .env-reveal-card{opacity:1;transform:translateY(-78%);box-shadow:0 20px 42px #18010869;pointer-events:none}
 .env-stage.card-revealed .env-pretitle{visibility:hidden}
 .env-stage.card-revealed .env-envelope-copy{visibility:hidden}
 .env-stage.card-revealed .env-instruction{color:#fff1cf}

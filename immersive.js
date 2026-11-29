@@ -20,8 +20,8 @@
       seal.disabled = true;
       gate.classList.add('card-revealed');
       if (instruction) instruction.textContent = 'Opening invitation';
-      setTimeout(() => gate.classList.add('leaving'), reduceMotion ? 20 : 700);
-      setTimeout(enterInvitation, reduceMotion ? 80 : 1100);
+      setTimeout(() => gate.classList.add('leaving'), reduceMotion ? 20 : 1850);
+      setTimeout(enterInvitation, reduceMotion ? 80 : 2700);
     };
   }
 
