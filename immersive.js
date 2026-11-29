@@ -7,6 +7,7 @@
   const gate = one('#envelopeStage');
   const seal = one('#openEnvelope');
   const invitationCard = one('#revealedInviteCard');
+  const zoomCard = one('#envelopeZoomCard');
   const instruction = one('.env-instruction');
   const musicToggle = one('#musicToggle');
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
@@ -190,8 +191,43 @@
     if (!gate) return;
     gate.classList.add('gone');
     document.body.style.overflow = 'auto';
+    document.body.classList.remove('invitation-revealing');
     document.body.classList.add('invitation-open');
-    one('#welcome')?.scrollIntoView({block: 'start'});
+    window.scrollTo(0, 0);
+  };
+  const zoomIntoInvitation = () => {
+    if (!gate || !invitationCard || !zoomCard || reduceMotion) {
+      enterInvitation();
+      return;
+    }
+    const cardRect = invitationCard.getBoundingClientRect();
+    const viewportWidth = Math.max(window.innerWidth, 1);
+    const viewportHeight = Math.max(window.innerHeight, 1);
+    const startTransform = `translate3d(${cardRect.left}px, ${cardRect.top}px, 0) scale(${cardRect.width / viewportWidth}, ${cardRect.height / viewportHeight})`;
+    document.body.classList.add('invitation-revealing');
+    gate.classList.add('zooming');
+    zoomCard.style.opacity = '1';
+    zoomCard.style.visibility = 'visible';
+    const finish = () => {
+      if (gate.classList.contains('gone')) return;
+      enterInvitation();
+    };
+    if (!zoomCard.animate) {
+      zoomCard.style.transform = 'none';
+      window.setTimeout(finish, 900);
+      return;
+    }
+    const zoomAnimation = zoomCard.animate([
+      {transform: startTransform, borderRadius: '6px', opacity: .22},
+      {offset: .14, opacity: 1},
+      {transform: 'translate3d(0, 0, 0) scale(1)', borderRadius: '0px', opacity: 1}
+    ], {
+      duration: 1450,
+      easing: 'cubic-bezier(.2,.76,.18,1)',
+      fill: 'forwards'
+    });
+    zoomAnimation.addEventListener('finish', finish, {once: true});
+    zoomAnimation.addEventListener('cancel', finish, {once: true});
   };
   if (seal && gate && invitationCard) {
     seal.onclick = () => {
@@ -202,9 +238,8 @@
       setTimeout(() => {
         gate.classList.add('card-revealed');
         if (instruction) instruction.textContent = 'Opening invitation';
-      }, reduceMotion ? 20 : 900);
-      setTimeout(() => gate.classList.add('leaving'), reduceMotion ? 40 : 2600);
-      setTimeout(enterInvitation, reduceMotion ? 90 : 3450);
+      }, reduceMotion ? 20 : 950);
+      setTimeout(zoomIntoInvitation, reduceMotion ? 70 : 2450);
     };
   }
 

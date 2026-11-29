@@ -24,10 +24,12 @@
   <link rel="preload" href="assets/fonts/parisienne-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="variants.css?v=8">
-  <link rel="stylesheet" href="immersive.css?v=50">
+  <link rel="stylesheet" href="immersive.css?v=51">
 </head>
 <body class="env-body" style="overflow:hidden">
   <section class="env-stage" id="envelopeStage" aria-label="Open Neeraj and Avi's invitation">
+    <div class="env-stage-glow" aria-hidden="true"></div>
+    <div class="env-luxury-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="env-wrap">
       <p class="env-pretitle">A private invitation</p>
       <div class="env-simple-envelope">
@@ -38,14 +40,25 @@
           <small>Mumbai</small>
           <em>Wedding invitation</em>
         </div>
-        <div class="env-simple-flap" aria-hidden="true"></div>
+        <div class="env-simple-flap" aria-hidden="true"><span>✦</span></div>
         <div class="env-envelope-copy">
+          <span class="env-envelope-flourish" aria-hidden="true">✦</span>
           <strong>Neeraj &amp; Avi</strong>
           <small>Wedding invitation</small>
         </div>
         <button class="wax" id="openEnvelope" aria-label="Tap the wax seal to open the invitation"><span>A</span><i>N</i><b aria-hidden="true">✦</b></button>
       </div>
       <p class="env-instruction">Tap the seal to open</p>
+    </div>
+    <div class="env-zoom-card" id="envelopeZoomCard" aria-hidden="true">
+      <div class="env-zoom-art"></div>
+      <div class="env-zoom-shade"></div>
+      <div class="env-zoom-copy">
+        <p>Together, always</p>
+        <span class="brand-monogram env-zoom-monogram"></span>
+        <strong>Neeraj <em>&amp;</em> Avi</strong>
+        <small>Mumbai</small>
+      </div>
     </div>
   </section>
 
@@ -208,6 +221,6 @@
     <a href="#rsvp">RSVP</a>
   </div>
   <script src="variants.js?v=9"></script>
-  <script src="immersive.js?v=23"></script>
+  <script src="immersive.js?v=24"></script>
 </body>
 </html>
