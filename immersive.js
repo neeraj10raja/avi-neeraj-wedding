@@ -6,7 +6,7 @@
 
   const gate = one('#envelopeStage');
   const seal = one('#openEnvelope');
-  const invitationCard = one('#openInviteCard');
+  const invitationCard = one('#revealedInviteCard');
   const instruction = one('.env-instruction');
   const enterInvitation = () => {
     if (!gate) return;
@@ -18,11 +18,11 @@
   if (seal && gate && invitationCard) {
     seal.onclick = () => {
       seal.disabled = true;
-      invitationCard.disabled = false;
       gate.classList.add('card-revealed');
-      if (instruction) instruction.textContent = 'Tap the card to enter';
+      if (instruction) instruction.textContent = 'Opening invitation';
+      setTimeout(() => gate.classList.add('leaving'), reduceMotion ? 20 : 700);
+      setTimeout(enterInvitation, reduceMotion ? 80 : 1100);
     };
-    invitationCard.onclick = enterInvitation;
   }
 
   const revealObserver = new IntersectionObserver((entries) => {
@@ -94,7 +94,7 @@
       uid: 'sangeet-20261227-avi-neeraj',
       start: '20261227T113000Z',
       end: '20261227T170000Z',
-      title: 'Avi & Neeraj · Sangeet Sandhya',
+      title: 'Neeraj & Avi · Sangeet Sandhya',
       location: "Flag's Banquet, Lokhandwala Complex, Andheri West, Mumbai",
       description: 'Music, dance and garba. Dress code: Shimmer & Shine. Dinner from 8:00 PM.'
     },
@@ -103,7 +103,7 @@
       uid: 'wedding-20261228-avi-neeraj',
       start: '20261228T100000Z',
       end: '20261228T173000Z',
-      title: 'Avi & Neeraj · Shubh Lagna',
+      title: 'Neeraj & Avi · Shubh Lagna',
       location: 'Hotel Sea Princess, 969 Juhu Tara Road, Juhu, Mumbai 400049',
       description: 'Baraat at 3:30 PM, Varmala at 5:30 PM, Mangal Fera at 6:00 PM, dinner and reception from 8:00 PM.'
     }
@@ -115,7 +115,7 @@
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Avi and Neeraj//Wedding Invitation//EN',
+      'PRODID:-//Neeraj and Avi//Wedding Invitation//EN',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
       'UID:' + event.uid + '@avi-neeraj-wedding',
@@ -161,7 +161,7 @@
     const isAttending = attendance === 'joyfully accept';
     const lines = [
       'Hello! This is ' + name + '.',
-      'We ' + attendance + ' Avi & Neeraj’s wedding invitation.',
+      'We ' + attendance + ' Neeraj & Avi’s wedding invitation.',
       isAttending && celebrations.length ? 'Celebrations: ' + celebrations.join(' & ') : '',
       note ? 'Warm message: ' + note : '',
       'With love and best wishes to both families.'

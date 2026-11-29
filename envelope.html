@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#741631">
-  <meta name="description" content="Open Avi & Neeraj's immersive wedding invitation · 27 & 28 December 2026 · Mumbai">
-  <meta property="og:title" content="Avi & Neeraj · Open our wedding invitation">
+  <meta name="description" content="Open Neeraj & Avi's immersive wedding invitation · 27 & 28 December 2026 · Mumbai">
+  <meta property="og:title" content="Neeraj & Avi · Open our wedding invitation">
   <meta property="og:description" content="Two days of music, love and celebration · 27–28 December 2026 · Mumbai">
   <meta property="og:image" content="https://neeraj10raja.github.io/avi-neeraj-wedding/assets/whatsapp-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://neeraj10raja.github.io/avi-neeraj-wedding/">
-  <title>Avi & Neeraj · An Immersive Wedding Invitation</title>
+  <title>Neeraj & Avi · An Immersive Wedding Invitation</title>
   <script>
     if (!location.search && /\/envelope(?:\.html)?$/.test(location.pathname)) {
       history.replaceState(null, '', location.pathname.replace(/envelope(?:\.html)?$/, '') + location.hash);
@@ -24,23 +24,23 @@
   <link rel="preload" href="assets/fonts/parisienne-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="variants.css?v=8">
-  <link rel="stylesheet" href="immersive.css?v=46">
+  <link rel="stylesheet" href="immersive.css?v=47">
 </head>
 <body class="env-body" style="overflow:hidden">
-  <section class="env-stage" id="envelopeStage" aria-label="Open Avi and Neeraj's invitation">
+  <section class="env-stage" id="envelopeStage" aria-label="Open Neeraj and Avi's invitation">
     <div class="env-wrap">
       <p class="env-pretitle">A private invitation</p>
       <div class="env-simple-envelope">
-        <button class="env-reveal-card" id="openInviteCard" type="button" aria-label="Open Avi and Neeraj's full invitation" disabled>
+        <div class="env-reveal-card" id="revealedInviteCard" aria-hidden="true">
           <span class="env-card-kicker">Together, always</span>
           <span class="brand-monogram env-card-monogram" aria-hidden="true"></span>
-          <strong>Avi &amp; Neeraj</strong>
+          <strong>Neeraj &amp; Avi</strong>
           <small>27 · 28 December 2026 · Mumbai</small>
-          <em>Tap to enter</em>
-        </button>
+          <em>Wedding invitation</em>
+        </div>
         <div class="env-simple-flap" aria-hidden="true"></div>
         <div class="env-envelope-copy">
-          <strong>Avi &amp; Neeraj</strong>
+          <strong>Neeraj &amp; Avi</strong>
           <small>27 · 28 December 2026</small>
         </div>
         <button class="wax" id="openEnvelope" aria-label="Tap the wax seal to open the invitation"><span>A</span><i>N</i><b aria-hidden="true">✦</b></button>
@@ -65,7 +65,7 @@
       <div class="env-hero-copy" data-reveal>
         <p class="env-eyebrow">Together, always</p>
         <span class="brand-monogram brand-monogram-hero" role="img" aria-label="A and N wedding monogram"></span>
-        <h1><span>Avi</span><em>&</em><span>Neeraj</span></h1>
+        <h1><span>Neeraj</span><em>&</em><span>Avi</span></h1>
         <p class="env-date-line">27 & 28 December 2026 <i></i> Mumbai</p>
         <a class="env-pill env-pill-light" href="#blessing">Begin the journey <span>↓</span></a>
       </div>
@@ -89,7 +89,7 @@
         <figure class="env-portrait-frame env-portrait-landscape">
           <picture>
             <source srcset="assets/blessing-10-ghibli.webp" type="image/webp">
-            <img src="assets/blessing-10-ghibli.jpg" alt="A hand-painted portrait of Avi and Neeraj together in Hawaii" loading="lazy">
+            <img src="assets/blessing-10-ghibli.jpg" alt="A hand-painted portrait of Neeraj and Avi together in Hawaii" loading="lazy">
           </picture>
           <span aria-hidden="true"></span>
         </figure>
@@ -144,7 +144,7 @@
     </section>
 
     <section class="env-event-scene env-wedding env-observed" id="wedding">
-      <div class="env-wedding-bg" role="img" aria-label="Watercolor portrait of Avi and Neeraj"></div>
+      <div class="env-wedding-bg" role="img" aria-label="Watercolor portrait of Neeraj and Avi"></div>
       <article class="env-event-panel env-event-panel-light" data-reveal>
         <p class="env-eyebrow env-wine">Monday, 28 December 2026</p>
         <h2>Shubh <em>Lagna</em></h2>
@@ -183,15 +183,15 @@
         <div class="rsvp-grid">
           <fieldset><legend>Celebrations</legend><label><input type="checkbox" name="event" value="Sangeet" checked> Sangeet</label><label><input type="checkbox" name="event" value="Wedding" checked> Wedding</label></fieldset>
         </div>
-        <label><span>A warm message <small>(optional)</small></span><textarea id="rsvpNote" name="note" rows="3" placeholder="Write a warm message for Avi & Neeraj"></textarea></label>
+        <label><span>A warm message <small>(optional)</small></span><textarea id="rsvpNote" name="note" rows="3" placeholder="Write a warm message for Neeraj & Avi"></textarea></label>
         <button class="env-whatsapp" type="submit"><span aria-hidden="true">◉</span> Send RSVP on WhatsApp</button>
         <p class="rsvp-privacy">This opens WhatsApp with your response ready to send. Nothing is stored on this page.</p>
       </form>
       <div class="env-signoff" data-reveal>
         <span>With love,</span>
-        <div class="brand-lockup" role="img" aria-label="Avi and Neeraj monogram">
+        <div class="brand-lockup" role="img" aria-label="Neeraj and Avi monogram">
           <span class="brand-monogram brand-monogram-signoff" aria-hidden="true"></span>
-          <span class="brand-lockup-names"><b>Avi</b><i>and</i><b>Neeraj</b></span>
+          <span class="brand-lockup-names"><b>Neeraj</b><i>and</i><b>Avi</b></span>
           <span class="brand-lockup-rule" aria-hidden="true"><b></b><i>◇</i><b></b></span>
         </div>
         <small>27 · 28 · 2026</small>
@@ -204,6 +204,6 @@
     <a href="#rsvp">RSVP</a>
   </div>
   <script src="variants.js?v=9"></script>
-  <script src="immersive.js?v=18"></script>
+  <script src="immersive.js?v=19"></script>
 </body>
 </html>

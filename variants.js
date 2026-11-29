@@ -1,5 +1,5 @@
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
-const rsvpMessage=(name='Guest',status='joyfully accepts',count='1')=>`Hello! This is ${name}. We ${status} Avi & Neeraj's wedding invitation. Number of guests: ${count}.`;
+const rsvpMessage=(name='Guest',status='joyfully accepts',count='1')=>`Hello! This is ${name}. We ${status} Neeraj & Avi's wedding invitation. Number of guests: ${count}.`;
 function whatsapp(message){open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener')}
 function toast(message){let t=q('.v-toast');if(!t){t=document.createElement('div');t.className='v-toast';document.body.append(t)}t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 const openEnv=q('#openEnvelope');if(openEnv)openEnv.onclick=()=>{const stage=q('.env-stage'),envelope=q('.envelope3d');openEnv.disabled=true;stage.classList.add('opening');envelope.classList.add('open');setTimeout(()=>stage.classList.add('finishing'),1250);setTimeout(()=>{stage.classList.add('gone');document.body.style.overflow='auto';q('.env-hero').scrollIntoView({block:'start'});toast('Invitation opened')},1900)};
