@@ -8,6 +8,177 @@
   const seal = one('#openEnvelope');
   const invitationCard = one('#revealedInviteCard');
   const instruction = one('.env-instruction');
+  const musicToggle = one('#musicToggle');
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const musicPattern = [293.66, 329.63, 392, 440, 392, 329.63, 493.88, 440, 392, 329.63, 293.66, 220];
+  let musicContext;
+  let musicMaster;
+  let musicBus;
+  let musicTimer;
+  let musicNextNote = 0;
+  let musicStep = 0;
+  let musicWantsPlayback = false;
+  let musicSuspendTimer;
+
+  const updateMusicUI = (playing) => {
+    document.body.classList.toggle('music-playing', playing);
+    if (!musicToggle) return;
+    musicToggle.setAttribute('aria-pressed', String(playing));
+    musicToggle.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+  };
+
+  const makeReverb = (context) => {
+    const length = Math.floor(context.sampleRate * 3.2);
+    const impulse = context.createBuffer(2, length, context.sampleRate);
+    for (let channel = 0; channel < impulse.numberOfChannels; channel += 1) {
+      const data = impulse.getChannelData(channel);
+      for (let index = 0; index < length; index += 1) {
+        data[index] = (Math.random() * 2 - 1) * Math.pow(1 - index / length, 3.1);
+      }
+    }
+    return impulse;
+  };
+
+  const playSoftNote = (frequency, when) => {
+    if (!musicContext || !musicBus) return;
+    const duration = 4.8;
+    const oscillator = musicContext.createOscillator();
+    const harmonic = musicContext.createOscillator();
+    const harmonicGain = musicContext.createGain();
+    const filter = musicContext.createBiquadFilter();
+    const envelope = musicContext.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency, when);
+    harmonic.type = 'triangle';
+    harmonic.frequency.setValueAtTime(frequency * 2, when);
+    harmonic.detune.setValueAtTime(3, when);
+    harmonicGain.gain.setValueAtTime(.16, when);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1650, when);
+    filter.Q.setValueAtTime(.7, when);
+    envelope.gain.setValueAtTime(.0001, when);
+    envelope.gain.exponentialRampToValueAtTime(.075, when + .42);
+    envelope.gain.exponentialRampToValueAtTime(.0001, when + duration);
+    oscillator.connect(filter);
+    harmonic.connect(harmonicGain);
+    harmonicGain.connect(filter);
+    filter.connect(envelope);
+    envelope.connect(musicBus);
+    oscillator.start(when);
+    harmonic.start(when);
+    oscillator.stop(when + duration + .1);
+    harmonic.stop(when + duration + .1);
+  };
+
+  const playSoftChime = (frequency, when) => {
+    if (!musicContext || !musicBus) return;
+    const chime = musicContext.createOscillator();
+    const envelope = musicContext.createGain();
+    chime.type = 'sine';
+    chime.frequency.setValueAtTime(frequency, when);
+    chime.frequency.exponentialRampToValueAtTime(frequency * .996, when + 3.2);
+    envelope.gain.setValueAtTime(.0001, when);
+    envelope.gain.exponentialRampToValueAtTime(.024, when + .04);
+    envelope.gain.exponentialRampToValueAtTime(.0001, when + 3.2);
+    chime.connect(envelope);
+    envelope.connect(musicBus);
+    chime.start(when);
+    chime.stop(when + 3.3);
+  };
+
+  const fillMusicQueue = () => {
+    if (!musicContext || musicContext.state !== 'running') return;
+    while (musicNextNote < musicContext.currentTime + 1) {
+      const frequency = musicPattern[musicStep % musicPattern.length];
+      playSoftNote(frequency, musicNextNote);
+      if (musicStep % 4 === 2) playSoftChime(frequency * 2, musicNextNote + .85);
+      musicNextNote += musicStep % 3 === 1 ? 3 : 2.7;
+      musicStep += 1;
+    }
+  };
+
+  const setupMusic = () => {
+    if (musicContext) return true;
+    if (!AudioEngine || !musicToggle) return false;
+    musicContext = new AudioEngine();
+    musicMaster = musicContext.createGain();
+    musicBus = musicContext.createGain();
+    const reverb = musicContext.createConvolver();
+    const reverbLevel = musicContext.createGain();
+    const droneFilter = musicContext.createBiquadFilter();
+    const droneGain = musicContext.createGain();
+    reverb.buffer = makeReverb(musicContext);
+    reverbLevel.gain.value = .12;
+    musicBus.gain.value = .82;
+    musicMaster.gain.value = .0001;
+    musicBus.connect(musicMaster);
+    musicBus.connect(reverb);
+    reverb.connect(reverbLevel);
+    reverbLevel.connect(musicMaster);
+    musicMaster.connect(musicContext.destination);
+    droneFilter.type = 'lowpass';
+    droneFilter.frequency.value = 720;
+    droneGain.gain.value = .022;
+    [146.83, 220].forEach((frequency, index) => {
+      const drone = musicContext.createOscillator();
+      drone.type = index ? 'sine' : 'triangle';
+      drone.frequency.value = frequency;
+      drone.detune.value = index ? 4 : -3;
+      drone.connect(droneFilter);
+      drone.start();
+    });
+    const breath = musicContext.createOscillator();
+    const breathDepth = musicContext.createGain();
+    breath.frequency.value = .07;
+    breathDepth.gain.value = .006;
+    breath.connect(breathDepth);
+    breathDepth.connect(droneGain.gain);
+    breath.start();
+    droneFilter.connect(droneGain);
+    droneGain.connect(musicBus);
+    musicNextNote = musicContext.currentTime + .15;
+    musicTimer = window.setInterval(fillMusicQueue, 450);
+    musicToggle.hidden = false;
+    document.body.classList.add('music-ready');
+    return true;
+  };
+
+  const resumeMusic = async () => {
+    if (!setupMusic()) return;
+    clearTimeout(musicSuspendTimer);
+    musicWantsPlayback = true;
+    await musicContext.resume();
+    musicNextNote = Math.max(musicNextNote, musicContext.currentTime + .12);
+    musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+    musicMaster.gain.setValueAtTime(Math.max(musicMaster.gain.value, .0001), musicContext.currentTime);
+    musicMaster.gain.linearRampToValueAtTime(.12, musicContext.currentTime + 2.8);
+    fillMusicQueue();
+    updateMusicUI(true);
+  };
+
+  const pauseMusic = () => {
+    if (!musicContext || !musicMaster) return;
+    musicWantsPlayback = false;
+    musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+    musicMaster.gain.setValueAtTime(Math.max(musicMaster.gain.value, .0001), musicContext.currentTime);
+    musicMaster.gain.exponentialRampToValueAtTime(.0001, musicContext.currentTime + .6);
+    updateMusicUI(false);
+    clearTimeout(musicSuspendTimer);
+    musicSuspendTimer = window.setTimeout(() => {
+      if (!musicWantsPlayback) musicContext.suspend();
+    }, 650);
+  };
+
+  musicToggle?.addEventListener('click', () => {
+    if (musicWantsPlayback) pauseMusic();
+    else void resumeMusic();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!musicContext) return;
+    if (document.hidden) musicContext.suspend();
+    else if (musicWantsPlayback) void musicContext.resume().then(fillMusicQueue);
+  });
+
   const enterInvitation = () => {
     if (!gate) return;
     gate.classList.add('gone');
@@ -18,6 +189,7 @@
   if (seal && gate && invitationCard) {
     seal.onclick = () => {
       seal.disabled = true;
+      void resumeMusic();
       gate.classList.add('flap-opening');
       if (instruction) instruction.textContent = 'Opening envelope';
       setTimeout(() => {

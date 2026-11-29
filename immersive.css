@@ -143,6 +143,11 @@ body.env-body{margin:0;background:#f8ede2;color:#351b22;overflow-x:hidden;font-f
 .env-stage.card-revealed .env-instruction{color:#fff1cf}
 .env-stage.leaving{opacity:0;pointer-events:none}
 .invitation-open .env-hero-copy.in-view{opacity:1;transform:none;transition:none!important}
+/* Original ambient score control */
+.env-music-toggle[hidden]{display:none}
+.env-music-toggle{position:fixed;z-index:90;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));min-height:44px;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.55rem .85rem;border:1px solid #f1d39a73;border-radius:999px;background:#350713d9;color:#fff5e0;box-shadow:0 10px 30px #1a020b66;backdrop-filter:blur(12px);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .45s ease,transform .45s ease,background .3s ease;cursor:pointer}
+.music-ready .env-music-toggle{opacity:1;transform:none;pointer-events:auto}.env-music-toggle:hover,.env-music-toggle:focus-visible{background:#571127;outline:2px solid #f1d49a;outline-offset:3px}.env-music-toggle b{font:600 .875rem/1 var(--sans);letter-spacing:.06em}.env-music-note{position:relative;display:grid;width:1.2rem;height:1.2rem;place-items:center;color:#efcc86;font:400 1.05rem/1 var(--serif)}.music-playing .env-music-note{animation:envMusicBreathe 2.6s ease-in-out infinite}.env-music-toggle[aria-pressed="false"] .env-music-note{opacity:.62}.env-music-toggle[aria-pressed="false"] .env-music-note:after{content:"";position:absolute;width:1.25rem;height:1px;background:#efcc86;transform:rotate(-42deg)}
+@keyframes envMusicBreathe{50%{transform:scale(1.12);text-shadow:0 0 12px #f1cf8b}}
 /* Section progress */
 .env-journey{position:fixed;z-index:60;right:20px;top:50%;display:grid;gap:.35rem;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .5s .2s}
 .invitation-open .env-journey{opacity:1;pointer-events:auto}
@@ -258,5 +263,5 @@ body.env-body{margin:0;background:#f8ede2;color:#351b22;overflow-x:hidden;font-f
 }
 @media(prefers-reduced-motion:reduce){
   .env-reveal-card{transition:none!important}
-  html{scroll-behavior:auto}.env-stage,.env-stage:before,.env-stage:after,.env-wrap,.env-petals,.env-flap,.env-letter,.env-simple-flap,.env-reveal-card,.env-simple-envelope .wax{transition-duration:.01ms!important;transition-delay:0s!important}.env-stage:before,.env-stage-glow,.env-envelope-glow,.envelope3d,.wax,.wax:after,.env-pretitle span,.env-instruction em,.env-sparkles i,.env-petals i,.ambient-petals i,.env-scroll-cue span,.disco-ball span,.disco-ball:after,.disco-glow:before,.disco-glow:after,.stage-lights i{animation:none!important}.env-js [data-reveal],.env-js .env-hero-copy.in-view{opacity:1;transform:none;transition-delay:0s}.env-hero-art{transform:scale(1.03)}
+  html{scroll-behavior:auto}.env-stage,.env-stage:before,.env-stage:after,.env-wrap,.env-petals,.env-flap,.env-letter,.env-simple-flap,.env-reveal-card,.env-simple-envelope .wax{transition-duration:.01ms!important;transition-delay:0s!important}.env-stage:before,.env-stage-glow,.env-envelope-glow,.envelope3d,.wax,.wax:after,.env-pretitle span,.env-instruction em,.env-sparkles i,.env-petals i,.ambient-petals i,.env-scroll-cue span,.disco-ball span,.disco-ball:after,.disco-glow:before,.disco-glow:after,.stage-lights i,.env-music-note{animation:none!important}.env-js [data-reveal],.env-js .env-hero-copy.in-view{opacity:1;transform:none;transition-delay:0s}.env-hero-art{transform:scale(1.03)}
 }
