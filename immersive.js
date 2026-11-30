@@ -9,6 +9,7 @@
   const invitationCard = one('#revealedInviteCard');
   const instruction = one('.env-instruction');
   const musicToggle = one('#musicToggle');
+  const musicTrack = one('#weddingMusic');
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
   const musicPattern = [293.66, 329.63, 392, 440, 392, 329.63, 493.88, 440, 392, 329.63, 293.66, 220];
   let musicContext;
@@ -98,6 +99,12 @@
   };
 
   const setupMusic = () => {
+    if (musicTrack && musicToggle) {
+      musicTrack.volume = .76;
+      musicToggle.hidden = false;
+      document.body.classList.add('music-ready', 'music-file-ready');
+      return true;
+    }
     if (musicContext) return true;
     if (!AudioEngine || !musicToggle) return false;
     musicContext = new AudioEngine();
@@ -154,6 +161,16 @@
     if (!setupMusic()) return;
     clearTimeout(musicSuspendTimer);
     musicWantsPlayback = true;
+    if (musicTrack) {
+      try {
+        await musicTrack.play();
+        updateMusicUI(true);
+      } catch (error) {
+        musicWantsPlayback = false;
+        updateMusicUI(false);
+      }
+      return;
+    }
     await musicContext.resume();
     musicNextNote = Math.max(musicNextNote, musicContext.currentTime + .12);
     musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
@@ -164,6 +181,12 @@
   };
 
   const pauseMusic = () => {
+    if (musicTrack) {
+      musicWantsPlayback = false;
+      musicTrack.pause();
+      updateMusicUI(false);
+      return;
+    }
     if (!musicContext || !musicMaster) return;
     musicWantsPlayback = false;
     musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
@@ -181,6 +204,11 @@
     else void resumeMusic();
   });
   document.addEventListener('visibilitychange', () => {
+    if (musicTrack) {
+      if (document.hidden) musicTrack.pause();
+      else if (musicWantsPlayback) void musicTrack.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+      return;
+    }
     if (!musicContext) return;
     if (document.hidden) musicContext.suspend();
     else if (musicWantsPlayback) void musicContext.resume().then(fillMusicQueue);

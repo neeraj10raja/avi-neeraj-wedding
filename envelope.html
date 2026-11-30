@@ -24,7 +24,7 @@
   <link rel="preload" href="assets/fonts/parisienne-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="variants.css?v=8">
-  <link rel="stylesheet" href="immersive.css?v=52">
+  <link rel="stylesheet" href="immersive.css?v=53">
 </head>
 <body class="env-body" style="overflow:hidden">
   <section class="env-stage" id="envelopeStage" aria-label="Open Neeraj and Avi's invitation">
@@ -55,6 +55,9 @@
   <button class="env-music-toggle" id="musicToggle" type="button" aria-label="Pause background music" aria-pressed="true" hidden>
     <span class="env-music-note" aria-hidden="true">♪</span><b>Music</b>
   </button>
+  <audio id="weddingMusic" preload="auto" loop playsinline>
+    <source src="assets/i-think-they-call-this-love-piano.m4a" type="audio/mp4">
+  </audio>
 
   <nav class="env-journey" aria-label="Invitation sections">
     <a href="#welcome" data-section="welcome" class="active"><span>01</span><b>Welcome</b></a>
@@ -211,6 +214,6 @@
     <a href="#rsvp">RSVP</a>
   </div>
   <script src="variants.js?v=9"></script>
-  <script src="immersive.js?v=25"></script>
+  <script src="immersive.js?v=26"></script>
 </body>
 </html>
